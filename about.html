@@ -1,62 +1,51 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 
     <head>
 
         <title>Marios Rafail Stinis</title>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>location.replace("/#about");</script>
         <link rel="shortcut icon" href="images/site_icon.png"/>
-        <link rel="stylesheet" href="navstyle.css">
-        <link rel="stylesheet" href="homestyle.css">
-        <link rel="stylesheet" href="generalstyle.css">
+        <link rel="stylesheet" href="navstyle.css?v=3">
+
+        <link rel="stylesheet" href="generalstyle.css?v=4">
         <link rel="stylesheet" href="images_style.css">
-        <link rel="stylesheet" href="eyesstyle.css">
+        <link rel="stylesheet" href="eyesstyle.css?v=3">
+        <script src="eyes.js" defer></script>
 
     </head>
 
     <body>   
 
-        <div class="nav-menu"  oncontextmenu="false">
-            <img draggable="false" class="nav-logo" src="images/Banner.png">
-			
-			
-<div class="eyes-wrapper">
-  <div class="eye">
-    <div class="pupil"></div>
-  </div>
-  <div class="eye">
-    <div class="pupil"></div>
-  </div>
-</div>
-			
-			<a class="nav-btn" href="index.html"><span style = "background-image: url('images/coloringoff.png');" ></span></a>
-<a class="nav-btn" href="manga.html"><span style = "background-image: url('images/mangaoff.png');" ></span></a>
-<a class="nav-btn" href="cartoonish.html"><span style = "background-image: url('images/doodleoff.png');" ></span></a>
-<a class="nav-btn" href="whimsical.html"><span style = "background-image: url('images/penciloff.png');" ></span></a>
-<a class="nav-btn" href="pixelart.html"><span style = "background-image: url('images/pixeloff.png');" ></span></a>
-<a class="nav-btn" href="about.html"><span style = "background-image: url('images/meon.png');" ></span></a>
+        <header class="nav-menu">
+            <div class="nav-brand">
+                <div class="nav-wordmark">
+                    <img class="nav-logo" src="images/Banner.png" width="1800" height="400" alt="Marios Rafail Stinis, Illustrator" draggable="false">
+                    <div class="eyes-wrapper" aria-hidden="true">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-links" aria-label="Portfolio">
+                <a class="nav-btn" href="index.html"><img src="images/coloringoff.png" width="86" height="86" alt="">Activity Books</a>
+                <a class="nav-btn" href="manga.html"><img src="images/mangaoff.png" width="86" height="86" alt="">Manga</a>
+                <a class="nav-btn" href="cartoonish.html"><img src="images/doodleoff.png" width="86" height="86" alt="">Cartoonish</a>
+                <a class="nav-btn" href="whimsical.html"><img src="images/penciloff.png" width="86" height="86" alt="">Whimsical</a>
+                <a class="nav-btn" href="pixelart.html"><img src="images/pixeloff.png" width="86" height="86" alt="">Pixel Art</a>
+                <a class="nav-btn" href="about.html" aria-current="page"><img src="images/meon.png" width="86" height="86" alt="">About</a>
+            </nav>
+        </header>
+        <h1 class="section-title">About ME!</h1>
 
-
-
-        </div>
-
-        <br><br><br>
-        <div class="body-text" style="font-size: 70px;">
-            About ME!
-        </div>
-
-        <div class="body-text" style="font-size: 28px; text-align: justify; width: 80%; margin:auto;">
-Hi! I am Marios Rafail Stinis a full-time illustrator and part-time pencil hoarder. I specialize in bringing characters to life, whether they’re goofy, grumpy or magical.
-From children’s books to manga and quirky character designs, I love turning ideas into eye-catching visuals that make people smile, gasp, or say “aww.”
-<br><br>
-I can help with storytelling, character design, book illustration, and turning weird doodles into polished magic. Basically, if it needs a little more charm, I’m your artist.
-<br><br>
-Let’s make something fun together!
-            <br>
-
-
-
+        <div class="about-copy">
+            <p>Hi! I am Marios Rafail Stinis a full-time illustrator and part-time pencil hoarder. I specialize in bringing characters to life, whether they’re goofy, grumpy or magical.
+From children’s books to manga and quirky character designs, I love turning ideas into eye-catching visuals that make people smile, gasp, or say “aww.”</p>
+            <p>I can help with storytelling, character design, book illustration, and turning weird doodles into polished magic. Basically, if it needs a little more charm, I’m your artist.</p>
+            <p>Let’s make something fun together!</p>
         </div>
 
         <br><br><br><br><br>
@@ -70,32 +59,7 @@ Let’s make something fun together!
         <br><br><br>
 		
 
-<script>
 
-
-document.addEventListener('mousemove', (e) => {
-  document.querySelectorAll('.eye').forEach(eye => {
-    const pupil = eye.querySelector('.pupil');
-    const rect = eye.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    const dx = e.clientX - centerX;
-    const dy = e.clientY - centerY;
-
-    const distance = Math.min(20, Math.hypot(dx, dy));
-    const angle = Math.atan2(dy, dx);
-
-    const offsetX = Math.cos(angle) * distance;
-    const offsetY = Math.sin(angle) * distance;
-
-pupil.style.transform = `translate(${offsetX - 8}px, ${offsetY - 8}px)`;
-
-  });
-});
-
-
-</script>
 
     </body>
 

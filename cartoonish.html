@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 
-<html>
+<html lang="en">
 
     <head>
 
         <title>Marios Rafail Stinis</title>
         <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script>location.replace("/#cartoonish");</script>
         <link rel="shortcut icon" href="images/site_icon.png"/>
-        <link rel="stylesheet" href="navstyle.css">
-        <link rel="stylesheet" href="generalstyle.css">
+        <link rel="stylesheet" href="navstyle.css?v=3">
+        <link rel="stylesheet" href="generalstyle.css?v=4">
         <link rel="stylesheet" href="historystyle.css">
-        <link rel="stylesheet" href="eyesstyle.css">
+        <link rel="stylesheet" href="eyesstyle.css?v=3">
+        <script src="eyes.js" defer></script>
+        <script src="gallery.js" defer></script>
 
 
     </head>
@@ -21,37 +25,27 @@
     <body>   
 	
 
-        <div class="nav-menu"  oncontextmenu="false">
-            <img draggable="false" class="nav-logo" src="images/Banner.png">
-			
-			
-<div class="eyes-wrapper">
-  <div class="eye">
-    <div class="pupil"></div>
-  </div>
-  <div class="eye">
-    <div class="pupil"></div>
-  </div>
-</div>
+        <header class="nav-menu">
+            <div class="nav-brand">
+                <div class="nav-wordmark">
+                    <img class="nav-logo" src="images/Banner.png" width="1800" height="400" alt="Marios Rafail Stinis, Illustrator" draggable="false">
+                    <div class="eyes-wrapper" aria-hidden="true">
+                        <div class="eye"><div class="pupil"></div></div>
+                        <div class="eye"><div class="pupil"></div></div>
+                    </div>
+                </div>
+            </div>
+            <nav class="nav-links" aria-label="Portfolio">
+                <a class="nav-btn" href="index.html"><img src="images/coloringoff.png" width="86" height="86" alt="">Activity Books</a>
+                <a class="nav-btn" href="manga.html"><img src="images/mangaoff.png" width="86" height="86" alt="">Manga</a>
+                <a class="nav-btn" href="cartoonish.html" aria-current="page"><img src="images/doodleon.png" width="86" height="86" alt="">Cartoonish</a>
+                <a class="nav-btn" href="whimsical.html"><img src="images/penciloff.png" width="86" height="86" alt="">Whimsical</a>
+                <a class="nav-btn" href="pixelart.html"><img src="images/pixeloff.png" width="86" height="86" alt="">Pixel Art</a>
+                <a class="nav-btn" href="about.html"><img src="images/meoff.png" width="86" height="86" alt="">About</a>
+            </nav>
+        </header>
+        <h1 class="section-title">Cartoonish!</h1>
 
-
-
-<a class="nav-btn" href="index.html"><span style = "background-image: url('images/coloringoff.png');" ></span></a>
-<a class="nav-btn" href="manga.html"><span style = "background-image: url('images/mangaoff.png');" ></span></a>
-<a class="nav-btn" href="cartoonish.html"><span style = "background-image: url('images/doodleon.png');" ></span></a>
-<a class="nav-btn" href="whimsical.html"><span style = "background-image: url('images/penciloff.png');" ></span></a>
-<a class="nav-btn" href="pixelart.html"><span style = "background-image: url('images/pixeloff.png');" ></span></a>
-<a class="nav-btn" href="about.html"><span style = "background-image: url('images/meoff.png');" ></span></a>
-
-        </div>
-		
-					<br><br><br>
-        <div class="body-text" style="font-size: 70px;">
-            Cartoonish!
-        </div>
-		<br>
-		
-		
   <style>
     body {
       margin: 0;
@@ -91,10 +85,6 @@
     }
 
 
-.gallery-item:hover {
-  transform: scale(2.2);
-  z-index: 20;
-}
 
   </style>
   
@@ -207,81 +197,6 @@
 
   
           <br><br><br><br><br>
-  
-  
-          <script>
-		  
-document.addEventListener('mousemove', (e) => {
-  document.querySelectorAll('.eye').forEach(eye => {
-    const pupil = eye.querySelector('.pupil');
-    const rect = eye.getBoundingClientRect();
-    const centerX = rect.left + rect.width / 2;
-    const centerY = rect.top + rect.height / 2;
-
-    const dx = e.clientX - centerX;
-    const dy = e.clientY - centerY;
-
-    const distance = Math.min(20, Math.hypot(dx, dy));
-    const angle = Math.atan2(dy, dx);
-
-    const offsetX = Math.cos(angle) * distance;
-    const offsetY = Math.sin(angle) * distance;
-
-pupil.style.transform = `translate(${offsetX - 8}px, ${offsetY - 8}px)`;
-
-  });
-});
-
-
-		  var loadingScreen = document.querySelector(".loadingScreen");
-
-window.addEventListener('load', function() {
-  loadingScreen.style.display = 'none';
-})
-
-
-
-              document.addEventListener('contextmenu', event => event.preventDefault());
-
-              // create references to the modal...
-              var modal = document.getElementById('myModal');
-              // to all images -- note I'm using a class!
-              var images = document.getElementsByClassName('gal-img');
-              // the image in the modal
-              var modalImg = document.getElementById("img01");
-              // and the caption in the modal
-              var captionText = document.getElementById("caption");
-  
-              // Go through all of the images with our custom class
-              for (var i = 0; i < images.length; i++) 
-              {
-                  var img = images[i];
-                  // and attach our click listener for this image.
-                  img.onclick = function(evt) 
-                  {
-                      modal.style.display = "block";
-                      modalImg.src = this.src;
-                      captionText.innerHTML = this.alt;
-                      if(this.className == "gal-img")
-                      {
-                          modalImg.style.width = '2000px';
-                      }
-                  }
-              }
-  
-              var span = document.getElementsByClassName("close")[0];
-  
-              span.onclick = function() {
-                  modal.style.display = "none";
-              }
-  
-              document.addEventListener('keydown', function(event){
-                  if(event.key === "Escape"){
-                      modal.style.display = "none";
-                  }
-              });
-  
-          </script>
 
 
 
